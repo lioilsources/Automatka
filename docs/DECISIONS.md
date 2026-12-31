@@ -68,7 +68,7 @@ a appka bez nich běží, jen nechodí push.
 - Jeden výskyt kroužku za den. Dva tréninky téhož kroužku v jeden den vyžadují
   dvě `activities`.
 - Pozvání druhého rodiče a babičky (MVP bod 10) zatím není. Seed je zakládá přímo.
-- Flutter lokálně 3.44.4 (Dart 3.12), CI pinuje 3.47.x podle plánu. S Xcode 27.1
+- Flutter lokálně 3.44.4 (Dart 3.12), CI pinuje 3.50.x. S Xcode 27.1
   lokální `flutter build ios --simulator` padá i na prázdném projektu (`does not
   contain architectures "arm64 x86_64"`), iOS build Automatky proto zatím
   neproběhl. Android debug build prošel.
