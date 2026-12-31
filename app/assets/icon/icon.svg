@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A86C9"/>
+      <stop offset="1" stop-color="#114B7A"/>
+    </linearGradient>
+    <linearGradient id="ok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3FB65C"/>
+      <stop offset="1" stop-color="#1E7B34"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#06223A" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- místo kroužku: měkký kruh geofence -->
+  <ellipse cx="512" cy="812" rx="250" ry="62" fill="#FFFFFF" opacity="0.14"/>
+  <ellipse cx="512" cy="812" rx="150" ry="36" fill="#FFFFFF" opacity="0.18"/>
+  <!-- špendlík -->
+  <path filter="url(#sh)" fill="#FFFFFF"
+        d="M512 168c-148 0-262 112-262 256 0 186 214 340 247 380a20 20 0 0 0 30 0c33-40 247-194 247-380 0-144-114-256-262-256z"/>
+  <!-- „Jsem tu“: zelené potvrzení -->
+  <circle cx="512" cy="424" r="150" fill="url(#ok)"/>
+  <path d="M440 428l52 52 100-108" fill="none" stroke="#FFFFFF" stroke-width="44"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

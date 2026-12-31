@@ -10,7 +10,7 @@
 --   petr@automatka.test  rodič
 --   babi@automatka.test  guardian
 --
--- Skript je idempotentní. Poslední výstup vypíše párovací kódy dětí.
+-- Skript je idempotentní. Párovací kódy: Anička 111111, Kuba 222222.
 -- Kódy mají platnost 1 rok — pouze pro test, skutečné platí 15 minut.
 -- ============================================================
 
@@ -90,7 +90,3 @@ BEGIN
 END;
 $$;
 
-SELECT p.display_name AS dite, c.code AS parovaci_kod
-FROM pairing_codes c JOIN profiles p ON p.id = c.child_id
-WHERE c.used_at IS NULL AND p.family_id = '00000000-0000-0000-0000-000000000001'
-ORDER BY p.display_name;
