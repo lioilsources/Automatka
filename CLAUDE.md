@@ -9,7 +9,7 @@ Podklad: `Prompts/00-PLAN-init.md` (POC → MVP → hodinky), vychází z PMTrac
 ## Build a test
 ```
 cp .env.example .env            # doplnit z Supabase dashboardu; .env je v .gitignore
-./scripts/run.sh                # flutter run s klíči z .env (vyžaduje app/)
+./scripts/run.sh                # flutter run s klíči z .env
 ./scripts/build-apk.sh          # release APK pro testery
 node scripts/create-test-users.mjs   # testovací účty (SUPABASE_SECRET_KEY, nikdy do appky)
 supabase db push                # migrace ze supabase/migrations/
@@ -22,7 +22,9 @@ v adresáři `app/`, Flutter 3.50.x.
 - `supabase/seed.sql` — rodina Novákovi; `supabase/config.toml`
 - `scripts/` — `run.sh`, `build-apk.sh`, `create-test-users.mjs`
 - `.github/workflows/` — CI a `release-{ios,android}.yml` (pracují v `app/`)
-- **`app/` na `main` zatím neexistuje**, CI i release workflows na něj odkazují. Edge Function `supabase/functions/push/` také chybí.
+- `app/` — Flutter appka pro rodiče i dítě (`lib/core`, `lib/features/{auth,child,family}`); `*.g.dart` nejsou v gitu, vygeneruje je `build_runner`
+- `supabase/functions/push/` — doručení přes APNs a FCM; `scripts/test-backend.mjs` testuje backend proti lokální Supabase
+- Fáze 0 je v kódu, na zařízeních neověřená: `docs/DECISIONS.md`; co zbývá: `ROADMAP.md`
 
 ## Invarianty
 - Poloha se odešle jen při akci dítěte, server rozhodne „na místě / ne“ a souřadnice zahodí; rodič nikdy neuvidí trasu.
