@@ -26,4 +26,9 @@ cd "$root/app"
 exec flutter run \
   --dart-define=SUPABASE_URL="$SUPABASE_URL" \
   --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
+  --dart-define=FIREBASE_API_KEY="${FIREBASE_API_KEY:-}" \
+  --dart-define=FIREBASE_SENDER_ID="${FIREBASE_SENDER_ID:-}" \
+  --dart-define=FIREBASE_PROJECT_ID="${FIREBASE_PROJECT_ID:-}" \
+  --dart-define=FIREBASE_ANDROID_APP_ID="${FIREBASE_ANDROID_APP_ID:-}" \
+  --dart-define=FIREBASE_IOS_APP_ID="${FIREBASE_IOS_APP_ID:-}" \
   "$@"
